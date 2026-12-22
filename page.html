@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>达叔的镜头设计</title><style>/*style*/</style>
+<header><strong><svg id="logo" viewBox="-16 -16 32 32"></svg>达叔的镜头设计</strong><button id="reset">重置</button><button id="save">保存取景</button></header>
+<main>
+<aside><h3>镜头预设 <small id="total"></small></h3><div id="filter"></div><div id="list"></div><p id="empty" hidden>没有匹配的镜头</p></aside>
+<section id="stage"><div id="space"></div><div class="hud"><select id="aspect" aria-label="画幅"><option>16:9</option><option>9:16</option><option>1:1</option></select><strong id="name"></strong><button title="恢复观察视角" id="home">复位视角</button></div><div id="hint">拖动环视 · 滚轮缩放</div><span id="scale"></span></section>
+<div class="right"><section id="monitor"><div id="preview"></div></section>
+<section id="prompt"><h3>提示词<span id="detail" role="group" aria-label="提示词详略"><button data-mode="visual" aria-pressed="true" title="镜头语言、取景描述与焦距">简单</button><button data-mode="full" aria-pressed="false" title="附加机高、距离和倾角">完整</button></span><button id="language">EN ⇄ 中</button><button id="copy">复制</button></h3><div id="sentence"></div><div id="fields"></div></section></div>
+<div class="bottom">
+<section><h3>水平机位 <output id="angle"></output></h3><svg id="topmap" aria-label="方位与景别分区"></svg></section>
+<section><h3>垂直机位 <output id="tilt"></output></h3><svg id="elevation" tabindex="0" role="slider" aria-label="拖动调整垂直机位，上下键切换分类" aria-valuemin="1" aria-valuemax="10"></svg><label>高度<input id="h" type="range" min=".05" max="8" step=".01"><span></span></label></section>
+<section><h3>焦距与距离 <output id="fov"></output></h3><svg id="fan"></svg><label>焦距<input id="f" type="range" min="0" max="5" step="1"><span></span></label><div class="lensTicks" aria-hidden="true"><b>16</b><b>24</b><b>35</b><b>50</b><b>85</b><b>135</b></div><label>距离<input id="d" type="range" min=".4" max="10" step=".01"><span></span></label></section>
+<section id="layout"><h3>构图与横滚 <output id="placement"></output><button id="center" title="主体回到画面中央">重新居中</button></h3>
+<div id="mat"><canvas id="dial" role="slider" aria-label="横滚角度" aria-valuemin="-45" aria-valuemax="45" tabindex="0" title="拖动外圈旋转 · 滚轮微调 · 双击恢复水平"></canvas><canvas id="compose" tabindex="0" aria-label="拖动调整主体位置，方向键微调，双击居中" title="拖动人物调整构图 · 双击居中"></canvas></div>
+<div id="rollbarNew"><button id="zero" title="恢复水平">↺ 水平</button><output id="rollValue"></output></div></section>
+</div></main>
+<dialog id="subjects" aria-labelledby="sub-title">
+<div class="sub-library"><nav id="sub-tabs"></nav><div id="sub-gallery"></div></div>
+<div class="sub-editor">
+ <div class="sub-head"><strong id="sub-title"></strong><button id="sub-lang"></button><button id="sub-restore"></button><button id="sub-close" aria-label="关闭">×</button></div>
+ <div id="writing">
+ <div><label for="sub-body" id="body-label"></label><textarea id="sub-body" placeholder="直接输入或修改描述"></textarea></div>
+ <div id="action-block"><label for="sub-action" id="action-label"></label><textarea id="sub-action" placeholder="可留空"></textarea></div>
+ <small>手写内容按原文使用，可切换语言分别编辑。仅影响提示词，取景仍使用示意模型。</small>
+ </div>
+ <div id="tools"></div>
+ <div class="sub-preview"><strong>提示词预览</strong><div id="sub-result"></div></div>
+ <footer><button id="sub-clear"></button><button id="sub-cancel">取消</button><button id="sub-apply"></button></footer>
+</div></dialog>
+<script>/*script*/</script></html>

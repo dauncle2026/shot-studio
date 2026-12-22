@@ -1,0 +1,18 @@
+{
+  "name": "dashu-shot-studio",
+  "version": "1.0.0",
+  "description": "达叔的镜头设计 - 交互式 3D 镜头设计与提示词生成工具",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}
